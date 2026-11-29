@@ -20,8 +20,8 @@ verify: ## Run the full local pre-PR verification pipeline.
 	@cargo build -p rlg-core --target thumbv7em-none-eabihf
 	@echo "▶ cargo test --workspace --all-features"
 	@cargo test --workspace --all-features
-	@echo "▶ cargo semver-checks --workspace --exclude rlg-core"
-	@cargo semver-checks check-release --workspace --exclude rlg-core
+	@echo "▶ cargo semver-checks --workspace"
+	@cargo semver-checks check-release --workspace
 	@echo "▶ cargo deny check"
 	@cargo deny check
 	@echo "▶ cargo vet check"

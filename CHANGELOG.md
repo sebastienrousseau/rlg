@@ -7,6 +7,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- `cargo semver-checks` covers `rlg-core` too (`semver-checks.yml`,
+  `make verify`), now that 0.0.23 gives it a release to compare against.
+
 ### Fixed
 
 - The release workflow's "already published" check now reads the
