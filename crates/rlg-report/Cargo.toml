@@ -15,7 +15,7 @@ documentation = "https://docs.rs/rlg-report"
 readme = "README.md"
 keywords = ["rlg", "log", "analytics", "digest", "cli"]
 categories = ["command-line-utilities", "development-tools::debugging"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",

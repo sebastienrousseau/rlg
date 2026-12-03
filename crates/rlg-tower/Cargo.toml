@@ -16,7 +16,7 @@ documentation = "https://docs.rs/rlg-tower"
 readme = "README.md"
 keywords = ["tower", "axum", "middleware", "rlg", "logging"]
 categories = ["development-tools::debugging", "web-programming"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",

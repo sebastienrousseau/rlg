@@ -16,7 +16,7 @@ documentation = "https://docs.rs/rlg-redact"
 readme = "README.md"
 keywords = ["rlg", "redact", "pii", "compliance", "logging"]
 categories = ["development-tools::debugging"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",

@@ -15,7 +15,7 @@ documentation = "https://docs.rs/rlg-otlp"
 readme = "README.md"
 keywords = ["otlp", "opentelemetry", "exporter", "rlg", "logs"]
 categories = ["development-tools::debugging", "network-programming"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",
