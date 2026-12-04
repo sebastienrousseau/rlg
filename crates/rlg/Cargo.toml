@@ -22,7 +22,7 @@ categories = [
     "development-tools::debugging",
     "data-structures",
 ]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/benches/**",
     "/build.rs",

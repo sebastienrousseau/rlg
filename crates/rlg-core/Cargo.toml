@@ -16,7 +16,7 @@ documentation = "https://docs.rs/rlg-core"
 readme = "README.md"
 keywords = ["rlg", "logging", "no-std", "structured-logging", "embedded"]
 categories = ["no-std", "development-tools::debugging", "embedded"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",

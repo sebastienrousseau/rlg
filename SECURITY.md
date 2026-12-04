@@ -13,8 +13,7 @@ Only the latest published `0.0.x` series receives security patches.
 
 Report security issues privately. Do **not** open a public GitHub issue.
 
-- Email: `sebastian.rousseau@gmail.com` with subject `[SECURITY][rlg]`
-- Or use GitHub's "Report a vulnerability" link under the **Security** tab
+- Use GitHub's "Report a vulnerability" link under the **Security** tab
 
 Include a minimal reproducer, the affected version, and your assessment of impact. Expect an acknowledgement within 5 business days.
 

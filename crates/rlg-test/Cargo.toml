@@ -15,7 +15,7 @@ documentation = "https://docs.rs/rlg-test"
 readme = "README.md"
 keywords = ["rlg", "logging", "test", "assertion", "capture"]
 categories = ["development-tools::testing", "development-tools::debugging"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",

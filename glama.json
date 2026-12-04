@@ -1,9 +1,9 @@
 {
   "$schema": "https://glama.ai/api/mcp/v1/schemas/glama.json",
   "maintainers": ["sebastienrousseau"],
-  "title": "rlg-mcp",
+  "title": "rlg: read, filter and summarise structured application logs for LLM agents over MCP",
   "display_name": "RustLogs MCP",
-  "description": "Model Context Protocol server exposing rlg (RustLogs) log streams as tools to LLM agents. Tools: tail_log (last N events, filtered by level/target), filter_log (JSON-Path-style predicates), summarize_errors (grouped error taxonomy for on-call triage). Speaks JSON-RPC 2.0 over stdio; near-lock-free structured logging engine underneath.",
+  "description": "Model Context Protocol server for rlg (RustLogs) log files, for on-call engineers and SREs working with an LLM agent. Four read-only tools: tail_log (last N events of one file, filtered by level or target), tail_logs_glob (the same across files matching a glob), filter_log (JSON-Path-style predicates) and summarize_errors (grouped error taxonomy for triage). Reads only under a --root directory; speaks JSON-RPC 2.0 over stdio.",
   "version": "0.0.23",
   "repository": "https://github.com/sebastienrousseau/rlg",
   "homepage": "https://rustlogs.com/",

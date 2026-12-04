@@ -16,7 +16,7 @@ documentation = "https://docs.rs/rlg-wasm"
 readme = "README.md"
 keywords = ["wasm", "rlg", "logging", "browser", "cloudflare"]
 categories = ["wasm", "development-tools::debugging"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",

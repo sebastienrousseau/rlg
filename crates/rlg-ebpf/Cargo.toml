@@ -15,7 +15,7 @@ documentation = "https://docs.rs/rlg-ebpf"
 readme = "README.md"
 keywords = ["ebpf", "observability", "logging", "rlg", "linux"]
 categories = ["development-tools::debugging", "os::linux-apis"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 include = [
     "/Cargo.toml",
     "/LICENSE-APACHE",
