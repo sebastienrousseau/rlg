@@ -1,0 +1,45 @@
+name: Docs
+
+# Builds the API documentation and serves it on docs.rustlogs.com from
+# Cloudflare Workers, through the shared pipelines docs.yml: main
+# deploys production, other pushed branches deploy a workers.dev
+# preview, and pull requests only build.
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    # docs.yml's GitHub Pages job asks for pages and id-token write, and
+    # GitHub checks that at startup even though host: cloudflare skips
+    # the job.
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@2f3ebe23f20ee612d22a56963a57b7bb6ddc9ba8 # main 2026-12-06
+    with:
+      type: rust
+      redirect-crate: rlg
+      cargo-doc-packages: --workspace --exclude xtask
+      # The mdBook user manual under /manual/, then canonical links,
+      # sitemap.xml and robots.txt (scripts/docs-seo.py).
+      mdbook-version: 0.5.4
+      post-build: |
+        mdbook build --dest-dir "$SITE/manual"
+        scripts/docs-seo.py "$SITE" "$DOCS_URL"
+        scripts/docs-seo.py --check "$SITE" "$DOCS_URL"
+      host: cloudflare
+      domain: docs.rustlogs.com
+    secrets: inherit
