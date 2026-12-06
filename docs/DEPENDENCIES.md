@@ -46,6 +46,7 @@ Each row records the maintainer's approval of one named dependency.
 | `reuse` 6.3.0 | tool (CI, `pipx run`) | 2026-11-28 | REUSE compliance lint (REPO-STANDARD section 7); no in-house equivalent of the specification's checker is worth owning |
 | `codespell` 2.4.3 | tool (CI `pipx run`, pre-commit hook) | 2026-11-28 | Spelling in the docs-lint job and pre-commit (REPO-STANDARD section 8) |
 | `cargo-hack` 0.6.46 | tool (CI, install-action) | 2026-11-28 | Each feature alone per push, the feature powerset weekly (REPO-STANDARD section 6) |
+| `sebastienrousseau/pipelines` `docs.yml` | action (reusable workflow) | 2026-12-06 | The maintainer's shared docs pipeline, which every crate uses to serve docs.<domain> on Cloudflare Workers; it replaces `actions/configure-pages`, `upload-pages-artifact` and `deploy-pages` here |
 
 ## Direct crates
 

@@ -336,7 +336,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 | Document | For |
 | :--- | :--- |
-| [User manual](https://doc.rustlogs.com/manual/) | Tutorials, how-to guides, architecture, ADRs ([source](docs/)) |
+| [User manual](https://docs.rustlogs.com/manual/) | Tutorials, how-to guides, architecture, ADRs ([source](docs/)) |
 | [API reference](https://docs.rs/rlg) | Every public item, per crate on docs.rs |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | Toolchain, local gates, test layout, release model |
 | [Ecosystem map](#the-rlg-ecosystem) | Every crate and the [rustlogs.com](https://rustlogs.com/) website, released in lockstep |

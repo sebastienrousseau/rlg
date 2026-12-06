@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **The API docs move to docs.rustlogs.com**, on Cloudflare Workers
+  instead of GitHub Pages, through the shared `docs.yml` with `host:
+  cloudflare`. `/` and `/rlg` answer with a 301 to `/rlg/index.html`,
+  every page gets security headers, a missing page gets a 404 status,
+  and doc.rustlogs.com answers with a 301 to the same path on
+  docs.rustlogs.com.
 - `cargo semver-checks` covers `rlg-core` too (`semver-checks.yml`,
   `make verify`), now that 0.0.23 gives it a release to compare against.
 

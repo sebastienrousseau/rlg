@@ -125,7 +125,7 @@ Output (MCP / JSON-RPC 2.0 notification):
 
 `Log::fire()` pushes a fully-built event into the ring buffer and
 returns; on a GitHub-hosted runner that costs about 0.6 µs per
-record ([benchmarks](https://doc.rustlogs.com/manual/BENCHMARKS.html)). A dedicated flusher thread picks the event up, runs the
+record ([benchmarks](https://docs.rustlogs.com/manual/BENCHMARKS.html)). A dedicated flusher thread picks the event up, runs the
 chosen `LogFormat`'s `Display` impl, and dispatches to the
 configured `PlatformSink`.
 
@@ -155,7 +155,7 @@ Two architectural choices motivate the design:
    cheaper call in isolation: in the published benchmarks
    `fire()` costs about what `tracing::info!` does on the
    calling thread (598 ns against 591 ns) while `tracing`
-   formats the event there ([benchmarks](https://doc.rustlogs.com/manual/BENCHMARKS.html)).
+   formats the event there ([benchmarks](https://docs.rustlogs.com/manual/BENCHMARKS.html)).
 
 2. **POSIX `syslog(3)` for the macOS sink, not `_os_log_impl`.**
    Apple's `os_log` macro expands into a binary-trailer
@@ -533,11 +533,11 @@ for security problems.
 
 | Document | Covers |
 | :--- | :--- |
-| [Introduction](https://doc.rustlogs.com/manual/introduction.html) | Motivation and design overview. |
-| [Getting started](https://doc.rustlogs.com/manual/tutorials/getting-started.html) | Step-by-step first integration. |
-| [The fluent API](https://doc.rustlogs.com/manual/how-to/fluent-api.html) | Building entries with the fluent builder. |
-| [Engine design](https://doc.rustlogs.com/manual/explanation/engine-design.html) | LMAX Disruptor pattern as applied in rlg. |
-| [Safety: Miri and FFI](https://doc.rustlogs.com/manual/explanation/safety.html) | UB-free FFI design, MIRI posture. |
+| [Introduction](https://docs.rustlogs.com/manual/introduction.html) | Motivation and design overview. |
+| [Getting started](https://docs.rustlogs.com/manual/tutorials/getting-started.html) | Step-by-step first integration. |
+| [The fluent API](https://docs.rustlogs.com/manual/how-to/fluent-api.html) | Building entries with the fluent builder. |
+| [Engine design](https://docs.rustlogs.com/manual/explanation/engine-design.html) | LMAX Disruptor pattern as applied in rlg. |
+| [Safety: Miri and FFI](https://docs.rustlogs.com/manual/explanation/safety.html) | UB-free FFI design, MIRI posture. |
 | [`SECURITY.md`](../../SECURITY.md) | Disclosure policy, supported versions, contact. |
 | [`CONTRIBUTING.md`](../../CONTRIBUTING.md) | Signed-commit policy, PR guidelines, local-test recipe. |
 

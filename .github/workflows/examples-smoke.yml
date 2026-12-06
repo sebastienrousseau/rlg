@@ -66,13 +66,13 @@ jobs:
             # Per-crate feature flags. Empty by default; a few
             # crates need extra features to compile examples that
             # exercise optional transports / integrations.
-            features_flag=""
+            features_flag=()
             case "$crate" in
-              rlg)      features_flag="--features tokio" ;;
-              rlg-otlp) features_flag="--all-features" ;;
+              rlg)      features_flag=(--features tokio) ;;
+              rlg-otlp) features_flag=(--all-features) ;;
             esac
             listing="$(cargo run --quiet --manifest-path "$manifest" \
-              $features_flag --example 2>&1 || true)"
+              "${features_flag[@]}" --example 2>&1 || true)"
             names="$(echo "$listing" \
               | awk '/^Available examples:/{flag=1; next} flag && /^    /{print $1}')"
             for example in $names; do
@@ -84,7 +84,7 @@ jobs:
               fi
               echo "::group::${key}"
               if ! timeout 90 cargo run --quiet \
-                --manifest-path "$manifest" $features_flag \
+                --manifest-path "$manifest" "${features_flag[@]}" \
                 --example "$example" >/dev/null 2>&1; then
                 echo "::error::example ${key} failed"
                 fail=1
