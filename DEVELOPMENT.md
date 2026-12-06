@@ -70,7 +70,7 @@ Thread-spawning tests carry `#[cfg_attr(miri, ignore)]`.
 
 - The user manual is built with mdBook from [`docs/`](docs/) (`mdbook
   build`, output in `target/book`) and published with the API reference
-  to <https://doc.rustlogs.com/> (manual under `/manual/`).
+  to <https://docs.rustlogs.com/> (manual under `/manual/`).
 - API documentation: `cargo doc --workspace --all-features --no-deps`.
   Public items must be documented (`missing_docs`).
 

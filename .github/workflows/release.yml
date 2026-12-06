@@ -331,9 +331,11 @@ jobs:
           persist-credentials: false
       - name: Install the target
         shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
         run: |
-          rustup target add "${{ matrix.target }}"
-          if [[ "${{ matrix.target }}" == *-musl ]]; then
+          rustup target add "$TARGET"
+          if [[ "$TARGET" == *-musl ]]; then
             sudo apt-get update -q && sudo apt-get install -yq musl-tools
           fi
       - name: Build
@@ -344,14 +346,16 @@ jobs:
       - name: Package
         id: package
         shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
           version=$(sed -n 's/^version = "\([^"]*\)"/\1/p' crates/rlg/Cargo.toml | head -1)
-          name="rlg-${version}-${{ matrix.target }}"
-          ext=""; [[ "${{ matrix.target }}" == *windows* ]] && ext=".exe"
+          name="rlg-${version}-$TARGET"
+          ext=""; [[ "$TARGET" == *windows* ]] && ext=".exe"
           mkdir -p "$name/man" "$name/completions"
           for bin in rlg rlg-report rlg-mcp; do
-            cp "target/${{ matrix.target }}/release/${bin}${ext}" "$name/"
+            cp "target/$TARGET/release/${bin}${ext}" "$name/"
           done
           # Manpages and completions come from a host build of the CLIs.
           for bin in rlg rlg-report; do
@@ -363,7 +367,7 @@ jobs:
             done
           done
           cp LICENSE-APACHE LICENSE-MIT README.md "$name/"
-          if [[ "${{ matrix.target }}" == *windows* ]]; then
+          if [[ "$TARGET" == *windows* ]]; then
             7z a -tzip "$name.zip" "$name" > /dev/null
             echo "archive=$name.zip" >> "$GITHUB_OUTPUT"
           else
