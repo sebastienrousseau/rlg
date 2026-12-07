@@ -89,7 +89,7 @@ jobs:
   ci:
     name: Re-run CI on the tagged ref
     needs: [validate]
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@3f9978aba68e59da1bd5a58d12fbaf142679fe5f # main 2026-10-13
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # main 2026-10-13
     with:
       rust-version: 'stable'
 
@@ -232,7 +232,7 @@ jobs:
           persist-credentials: false
 
       - name: Create release with auto-generated notes
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           generate_release_notes: true
