@@ -98,10 +98,6 @@ criteria = "safe-to-deploy"
 version = "0.5.6"
 criteria = "safe-to-deploy"
 
-[[exemptions.base64]]
-version = "0.23.1"
-criteria = "safe-to-deploy"
-
 [[exemptions.bitflags]]
 version = "2.13.0"
 criteria = "safe-to-deploy"
@@ -283,7 +279,7 @@ version = "0.4.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.http]]
-version = "1.5.0"
+version = "1.6.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.http-body]]
@@ -315,7 +311,7 @@ version = "1.0.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.io-uring]]
-version = "0.7.16"
+version = "0.7.17"
 criteria = "safe-to-deploy"
 
 [[exemptions.is_terminal_polyfill]]
@@ -454,10 +450,6 @@ criteria = "safe-to-deploy"
 version = "0.10.1"
 criteria = "safe-to-deploy"
 
-[[exemptions.rand_xorshift]]
-version = "0.5.0"
-criteria = "safe-to-run"
-
 [[exemptions.rayon]]
 version = "1.12.0"
 criteria = "safe-to-run"
@@ -491,11 +483,11 @@ version = "0.8.12"
 criteria = "safe-to-deploy"
 
 [[exemptions.rmcp]]
-version = "3.12.0"
+version = "3.12.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.rmcp-macros]]
-version = "3.12.0"
+version = "3.12.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.roff]]
@@ -531,15 +523,15 @@ version = "1.2.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_core]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_derive]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
 
 [[exemptions.serde_derive_internals]]

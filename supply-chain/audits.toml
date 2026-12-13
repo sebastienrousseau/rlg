@@ -23,6 +23,12 @@ criteria = "safe-to-deploy"
 delta = "3.5.0 -> 3.5.1"
 notes = "Delta 3.5.0 -> 3.5.1 (2 files, +2/-3; 0 .rs files); no unsafe added or removed; no build.rs change; proc-macro crate; no dependency changes."
 
+[[audits.serde_json]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.154 -> 1.0.157"
+notes = "Delta 1.0.154 -> 1.0.157: security release fixing RUSTSEC-2026-0649 (RawValue map validation via ignore_raw_value and patch-versioned __private module in build.rs) and RUSTSEC-2026-0650 (iterative heap-stack Value deserialization); zero new unsafe blocks, no dependency changes."
+
 [[audits.toml_datetime]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
