@@ -22,6 +22,9 @@ audit-as-crates-io = false
 [policy.rlg-cli]
 audit-as-crates-io = false
 
+[policy.rlg-core]
+audit-as-crates-io = false
+
 [policy.rlg-ebpf]
 audit-as-crates-io = false
 
@@ -219,7 +222,7 @@ version = "2.0.0"
 criteria = "safe-to-run"
 
 [[exemptions.env_logger]]
-version = "0.11.12"
+version = "0.11.13"
 criteria = "safe-to-run"
 
 [[exemptions.envy]]
@@ -483,11 +486,11 @@ version = "0.8.12"
 criteria = "safe-to-deploy"
 
 [[exemptions.rmcp]]
-version = "3.12.1"
+version = "3.13.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.rmcp-macros]]
-version = "3.12.1"
+version = "3.13.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.roff]]
