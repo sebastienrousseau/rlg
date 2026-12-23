@@ -486,11 +486,11 @@ version = "0.8.12"
 criteria = "safe-to-deploy"
 
 [[exemptions.rmcp]]
-version = "3.13.0"
+version = "3.16.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.rmcp-macros]]
-version = "3.13.0"
+version = "3.16.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.roff]]
@@ -630,15 +630,15 @@ version = "0.3.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.tracing]]
-version = "0.1.44"
+version = "0.1.45"
 criteria = "safe-to-deploy"
 
 [[exemptions.tracing-attributes]]
-version = "0.1.31"
+version = "0.1.32"
 criteria = "safe-to-deploy"
 
 [[exemptions.tracing-subscriber]]
-version = "0.3.23"
+version = "0.3.24"
 criteria = "safe-to-deploy"
 
 [[exemptions.typenum]]

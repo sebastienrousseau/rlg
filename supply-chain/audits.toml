@@ -41,6 +41,12 @@ criteria = "safe-to-deploy"
 delta = "1.1.2+spec-1.1.0 -> 1.1.3+spec-1.1.0"
 notes = "Delta 1.1.2+spec-1.1.0 -> 1.1.3+spec-1.1.0 (4 files, +67/-48; 0 .rs files); no unsafe added or removed; no build.rs change; no dependency changes."
 
+[[audits.tracing-core]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.1.36 -> 0.1.37"
+notes = "Reviewed 0.1.36 -> 0.1.37 diff (10 files): removes once_cell/lazy wrapper for const Mutex/RwLock init, fixes FieldSet::contains upper-bound check, and computes LevelFilter::OFF_USIZE via compile-time repr(usize) transmute; no build.rs changes."
+
 [[audits.uuid]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
