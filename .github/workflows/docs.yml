@@ -41,5 +41,6 @@ jobs:
         scripts/docs-seo.py "$SITE" "$DOCS_URL"
         scripts/docs-seo.py --check "$SITE" "$DOCS_URL"
       host: cloudflare
+      worker-name: rustlogs-docs
       domain: docs.rustlogs.com
     secrets: inherit
