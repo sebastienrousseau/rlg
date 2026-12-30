@@ -1,6 +1,18 @@
 
 # cargo-vet audits file
 
+[[audits.libc]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.2.191 -> 0.2.192"
+notes = "Read the diff. New constants, types and extern declarations, mostly for Hurd, Redox, OpenBSD, Emscripten and the new QTEE target; ICMP6_FILTER helpers index a fixed array by typ >> 5; build.rs only adds qtee to a list of known targets. No network, file or process access. Values were not checked against each platform's headers."
+
+[[audits.mio]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.2.1 -> 1.2.6"
+notes = "Read the diff. New Solaris event ports backend; Windows named pipes keep each operation in its own box, freed only on completion; the BSD waker uses EV_ONESHOT; Unix socket address lengths are clamped to sun_path. New unsafe is limited to those system calls. No build script."
+
 [[audits.pin-project-lite]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
@@ -17,17 +29,47 @@ criteria = "safe-to-deploy"
 delta = "3.5.0 -> 3.5.1"
 notes = "Delta 3.5.0 -> 3.5.1 (12 files, +950/-154; 9 .rs files); no unsafe added or removed; no build.rs change; dependency changes: rmcp-macros 3.5.0 -> 3.5.1."
 
+[[audits.rmcp]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "3.16.0 -> 3.17.0"
+notes = "Read the diff. Only src/transport/auth.rs changes: OAuth callbacks are tied to the issuer, token endpoint and redirect URI they started with, and URLs are stripped of secrets in errors and logs. No unsafe, no build script."
+
 [[audits.rmcp-macros]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "3.5.0 -> 3.5.1"
 notes = "Delta 3.5.0 -> 3.5.1 (2 files, +2/-3; 0 .rs files); no unsafe added or removed; no build.rs change; proc-macro crate; no dependency changes."
 
+[[audits.rmcp-macros]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "3.16.0 -> 3.17.0"
+notes = "Read the diff. Router macros honour cfg attributes and server info defaults to the caller's crate. Generates code only; no unsafe, file or network access."
+
+[[audits.rustix]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.1.6 -> 1.1.7"
+notes = "Read the diff. System call buffers start zeroed, errno and fd_set bounds are checked, msync and shm_open fixes, more Redox support. The renamed runtime module is byte-identical. No build script change."
+
 [[audits.serde_json]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.0.154 -> 1.0.157"
 notes = "Delta 1.0.154 -> 1.0.157: security release fixing RUSTSEC-2026-0649 (RawValue map validation via ignore_raw_value and patch-versioned __private module in build.rs) and RUSTSEC-2026-0650 (iterative heap-stack Value deserialization); zero new unsafe blocks, no dependency changes."
+
+[[audits.thiserror]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "2.0.21 -> 2.0.24"
+notes = "Read the diff. Version, documentation and tests only."
+
+[[audits.thiserror-impl]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "2.0.21 -> 2.0.24"
+notes = "Read the diff. Two small parsing changes for format strings. No unsafe, file or network access."
 
 [[audits.toml_datetime]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
@@ -52,6 +94,12 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.26.1 -> 1.28.0"
 notes = "Delta 1.26.1 -> 1.28.0 (8 files, +591/-131; 5 .rs files); no unsafe added or removed; no build.rs change; dependency changes: uuid-rng-internal-lib 1.26.1 -> 1.28.0."
+
+[[audits.uuid]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.29.3 -> 1.30.0"
+notes = "Read the diff. Random source selection is simplified: getrandom or rand as before, and getrandom now wins when both are on. Failure still panics. Faster timestamp division. No unsafe."
 
 [[trusted.config]]
 criteria = "safe-to-deploy"
