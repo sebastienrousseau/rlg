@@ -27,7 +27,7 @@ A component-model interface definition ships at
 [`wit/rlg.wit`](wit/rlg.wit): package `rlg:core`, versioned with the
 crate, world `rlg-logger`. Consumable by any WASI 0.2 host (`wasmtime
 run --component`, `jco`, Fermyon Spin, …) once the `wit-bindgen`
-codegen is wired (WP-X4 in
+codegen is wired (P2.5 in
 [`docs/IMPLEMENTATION-PLAN.md`](../../docs/IMPLEMENTATION-PLAN.md)). See
 [`docs/adr/0013-wasi-0.2-component.md`](../../docs/adr/0013-wasi-0.2-component.md).
 

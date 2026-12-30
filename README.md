@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/rlg/main/.github/demo.gif" alt="The rlg CLI filtering a service log to errors in Elastic Common Schema, then rlg-report summarising the same file by level, component and message" width="100%" />
+  <img src="https://cloudcdn.pro/rlg/v1/images/demo-0.0.24.gif" alt="The rlg CLI filtering a service log to errors in Elastic Common Schema, then rlg-report summarising the same file by level, component and message" width="100%" />
 </p>
 
 ---
@@ -96,6 +96,10 @@ reverses it). The binaries generate both themselves:
 
 `rlg-mcp` is also published as a container image,
 `ghcr.io/sebastienrousseau/rlg-mcp`, and listed in the MCP registry.
+
+[Repology](https://repology.org/project/rlg/versions) tracks which
+distributions ship rlg; [`docs/packaging.md`](docs/packaging.md) has the
+recipes for packagers.
 
 ---
 

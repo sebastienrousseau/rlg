@@ -69,7 +69,7 @@ without losing entries.
 
 Parsers for the other input formats (MCP transport envelope,
 OTLP, ECS, GELF, Logstash) are planned under
-[WP-X2 in the implementation plan](../../docs/IMPLEMENTATION-PLAN.md#wp-x2-rlg-mcp-for-agents)
+[P2.4 in the implementation plan](../../docs/IMPLEMENTATION-PLAN.md#p24-rlg-mcp-for-agents-wp-x2)
 and land incrementally.
 
 ## License
