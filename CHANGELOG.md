@@ -17,6 +17,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   docs.rustlogs.com.
 - `cargo semver-checks` covers `rlg-core` too (`semver-checks.yml`,
   `make verify`), now that 0.0.23 gives it a release to compare against.
+- Audited updates: libc 0.2.192, mio 1.2.6, rmcp 3.17.0, rustix 1.1.7,
+  thiserror 2.0.24 and uuid 1.30.0, each with a cargo-vet entry. tokio
+  stays at 1.54.2: 1.55.0 brings a second `windows-link`, which
+  `deny.toml` refuses.
+- The calls to the shared pipelines name the release they are pinned to,
+  v0.0.8.
+- The README demo is served from cloudcdn.pro, like the logo.
+- `docs/IMPLEMENTATION-PLAN.md` is the current plan again: every finding
+  re-read against the code, new scores, and the breaking milestone moved
+  to 0.0.25.
 
 ### Fixed
 

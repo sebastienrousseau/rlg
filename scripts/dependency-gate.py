@@ -37,9 +37,10 @@ FROM = re.compile(r"^\s*FROM\s+(?:--\S+\s+)*([^\s@:]+)", re.M)
 STAGE = re.compile(r"^\s*FROM\s+.*\s+AS\s+(\S+)", re.M | re.I)
 IMAGE = re.compile(r'"image"\s*:\s*"([^"@:]+)')
 TOOL = re.compile(r"^\s*tool:\s*(.+)$", re.M)
+COMMENT = re.compile(r"^\s*#.*$", re.M)
 CARGO_INSTALL = re.compile(r"cargo (?:install|binstall)\s+(?:--\S+\s+)*([A-Za-z0-9_-]+)")
 PIPX = re.compile(r"pipx run\s+(?:--\S+\s+)*([A-Za-z0-9_.-]+)")
-NPX = re.compile(r"npx\s+(?:-y\s+)?(@?[A-Za-z0-9_./-]+)")
+NPX = re.compile(r'npx\s+(?:-[A-Za-z-]+\s+)*["\']?(@?[A-Za-z0-9_][A-Za-z0-9_./-]*)')
 HOOK_REPO = re.compile(r"^\s*-\s*repo:\s*(\S+)", re.M)
 
 
@@ -91,11 +92,12 @@ def tools():
     """Tools installed by CI, make or pre-commit, without versions."""
     found = set()
     for path in ci_files():
-        text = read(path)
+        text = COMMENT.sub("", read(path))
         for line in TOOL.findall(text):
             found.update(t.strip() for t in line.split(","))
         found.update(NPX.findall(text))
         found.update(PIPX.findall(text))
+        found.update(CARGO_INSTALL.findall(text))
     for name in ("Makefile", "GNUmakefile"):
         found.update(CARGO_INSTALL.findall(read(ROOT / name)))
     found.update(HOOK_REPO.findall(read(ROOT / ".pre-commit-config.yaml")))

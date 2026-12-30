@@ -156,7 +156,7 @@ the executable and `--root <your log directory>` as its arguments.
   per line, through `rlg-cli`'s shared parser; other lines are
   skipped. Reading the other rlg formats (MCP, OTLP, ECS envelopes)
   back is planned under
-  [WP-X2 in the implementation plan](../../docs/IMPLEMENTATION-PLAN.md#wp-x2-rlg-mcp-for-agents),
+  [P2.4 in the implementation plan](../../docs/IMPLEMENTATION-PLAN.md#p24-rlg-mcp-for-agents-wp-x2),
   and `rlg-mcp` picks each one up through that parser when it lands.
 - The HTTP transports have no authentication; see above.
 
